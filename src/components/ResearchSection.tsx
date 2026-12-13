@@ -67,9 +67,15 @@ const publications = [
   },
 ];
 
+const experience = [
+  { years: "2026 – now", role: "PhD Student", org: "University of California Los Angeles" },
+  { years: "2024 – 2026", role: "Research Fellow", org: "Microsoft Research India" },
+  { years: "2019 – 2024", role: "Integrated M.Sc. Mathematics and Computing", org: "IIT Kharagpur" },
+];
+
 const ResearchSection = () => {
   return (
-    <section id="research" className="py-20">
+    <section id="research" className="pt-16 pb-20">
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
 
@@ -93,9 +99,19 @@ const ResearchSection = () => {
 
             {/* Publication information */}
             <div className="flex-1 space-y-1">
-              <h3 className="text-lg font-semibold">{pub.title}</h3>
+              <span className="inline-block mb-1 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-base font-medium text-primary">
+                {pub.venue.map((part, i) => (
+                  <span
+                    key={i}
+                    className={part.highlight ? "text-red-600 font-semibold" : ""}
+                  >
+                    {part.text}
+                  </span>
+                ))}
+              </span>
+              <h3 className="text-xl md:text-2xl font-semibold leading-snug">{pub.title}</h3>
 
-              <p className="text-sm text-muted-foreground">
+              <p className="text-base text-muted-foreground">
                 {pub.authors.map((author, i) => (
                   <span
                     key={i}
@@ -109,24 +125,13 @@ const ResearchSection = () => {
                 ))}
               </p>
 
-              <p className="text-sm italic text-muted-foreground">
-                {pub.venue.map((part, i) => (
-                  <span
-                    key={i}
-                    className={part.highlight ? "text-red-600 font-semibold" : ""}
-                  >
-                    {part.text}
-                  </span>
-                ))}
-              </p>
-
               {pub.description && (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-base text-muted-foreground">
                   {pub.description}
                 </p>
               )}
 
-              <div className="flex gap-4 text-sm">
+              <div className="flex gap-4 text-base">
                 {pub.links.map((link, linkIndex) => (
                   <a
                     key={linkIndex}
@@ -143,6 +148,18 @@ const ResearchSection = () => {
           </div>
         ))}        
           </div>
+
+          <h2 className="text-3xl font-serif font-bold mt-20 mb-8">Affiliations</h2>
+          <ul className="space-y-4 text-lg">
+            {experience.map((item) => (
+              <li key={item.years} className="flex flex-col sm:flex-row sm:gap-8">
+                <span className="w-32 shrink-0 tabular-nums">{item.years}</span>
+                <span>
+                  {item.role}, {item.org}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -29,8 +29,8 @@ const NewsSection = () => {
           <h2 className="text-3xl font-serif font-bold mb-8">Recent News</h2>
           <ul className="space-y-4">
             {newsItems.map((item, index) => (
-              <li key={index} className="flex gap-4 text-base leading-relaxed">
-                <span className="font-semibold text-muted-foreground min-w-[80px]">
+              <li key={index} className="flex gap-4 text-lg leading-relaxed">
+                <span className="font-semibold text-muted-foreground min-w-[96px]">
                   {item.date}
                 </span>
                 <div>

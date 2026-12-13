@@ -53,7 +53,8 @@ const Navbar = () => {
             </button>
             <a
               href="/Resume_Karan.pdf"
-              download="Resume_Karan.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wide"
             >
               Resume
@@ -95,7 +96,8 @@ const Navbar = () => {
               </button>
               <a
                 href="/Resume_Karan.pdf"
-                download="Resume_Karan.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors uppercase tracking-wide"
               >
                 Resume
