@@ -32,7 +32,6 @@ const publications = [
     venue: [
       { text: "CVPR 2026 ", highlight: false },
       { text: "(Oral)", highlight: true },
-      { text: " | Unireps Workshop @ NeurIPS 2025", highlight: false },
     ],
     description: "Analyzing how finetuning on one perception task affects performance in other tasks in VLMs",
     links: [
