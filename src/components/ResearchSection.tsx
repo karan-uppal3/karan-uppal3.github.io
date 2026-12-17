@@ -14,7 +14,7 @@ const publications = [
       { name: "Manik Varma", highlight: false },
     ],
     venue: [
-      { text: "Under review ", highlight: false },
+      { text: "ICLR 2027 ", highlight: false },
     ],
     description: "Enabling large vocabularies in encoder-only models, boosting performance and reducing latency",
     links: [],
