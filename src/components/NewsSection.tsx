@@ -1,5 +1,11 @@
 const newsItems = [
   {
+    date: "Dec 2026",
+    text: "My work from MSR on",
+    link: { text: "input vocabulary scaling", url: "/move/" },
+    location: "has been accepted to ICLR 2027",
+  },
+  {
     date: "Sep 2026",
     text: "Started my PhD in Computer Science at UCLA",
   },
@@ -23,7 +29,7 @@ const newsItems = [
 
 const NewsSection = () => {
   return (
-    <section id="news" className="py-20 bg-muted/30">
+    <section id="news" className="py-20 bg-muted/30 scroll-mt-16">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-serif font-bold mb-8">Recent News</h2>

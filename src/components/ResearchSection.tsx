@@ -1,8 +1,8 @@
 import React from "react";
 
-import taskTransferImg from "@/assets/task_transfer.png";
-import swiftImg from "@/assets/swift.png";
-import moveImg from "@/assets/move.png";
+import taskTransferImg from "@/assets/thumbs/task_transfer.jpg";
+import swiftImg from "@/assets/thumbs/swift.jpg";
+import moveImg from "@/assets/thumbs/move.jpg";
 
 
 const publications = [
@@ -17,7 +17,9 @@ const publications = [
       { text: "ICLR 2027 ", highlight: false },
     ],
     description: "Enabling large vocabularies in encoder-only models, boosting performance and reducing latency",
-    links: [],
+    links: [
+      { text: "Project Page", url: "/move/" },
+    ],
     thumbnail: moveImg,
     hoverMedia: moveImg,
   },
@@ -74,7 +76,7 @@ const experience = [
 
 const ResearchSection = () => {
   return (
-    <section id="research" className="pt-16 pb-20">
+    <section id="research" className="pt-16 pb-20 scroll-mt-16">
       <div className="container mx-auto px-6">
         <div className="max-w-5xl mx-auto">
 
@@ -92,6 +94,7 @@ const ResearchSection = () => {
               <img
                 src={pub.thumbnail}
                 alt={pub.title}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>

@@ -25,8 +25,8 @@ const HeroSection = () => {
           <div className="flex flex-col items-center text-center">
             <img
               src={profileImage}
-              alt="Karan Uppal Profile"
-              className="w-68 h-68 rounded-full object-cover mb-6 shadow-lg"
+              alt="Karan Uppal"
+              className="w-48 h-48 md:w-[300px] md:h-[300px] rounded-full object-cover mb-6 shadow-lg"
             />
             <h1 className="text-4xl font-serif font-bold mb-2">Karan Uppal</h1>
             <p className="text-muted-foreground leading-snug">

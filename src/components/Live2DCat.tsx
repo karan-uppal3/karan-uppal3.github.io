@@ -35,7 +35,7 @@ const Live2DCat = () => {
           height: 400,
         },
         mobile: {
-          show: true,
+          show: false,
         },
         log: false,
       });

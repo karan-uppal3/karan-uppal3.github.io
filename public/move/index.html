@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
+  <meta name="description" content="MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer. It consistently outperforms naive vocabulary scaling and 3x deeper models on the MTEB benchmark while maintaining lower inference latency.">
+  <meta name="keywords" content="MoVE, Mixture-of-Experts, vocabulary scaling, text embeddings, encoder models, MTEB, representation learning, NLP">
+  <meta name="author" content="Karan Uppal, Nagarajan Natarajan, Manik Varma">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
+  <meta property="og:description" content="MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer, outperforming naive vocabulary scaling and 3x deeper models on MTEB.">
+  <meta property="og:url" content="https://karan-uppal3.github.io/move/">
+  <meta property="og:image" content="https://karan-uppal3.github.io/move/static/images/MoET_diagram.png">
+  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Karan Uppal, Nagarajan Natarajan, Manik Varma">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
+  <meta name="twitter:description" content="MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer, outperforming naive vocabulary scaling and 3x deeper models on MTEB.">
+  <meta name="twitter:image" content="https://karan-uppal3.github.io/move/static/images/MoET_diagram.png">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
+  <meta name="citation_author" content="Uppal, Karan">
+  <meta name="citation_author" content="Natarajan, Nagarajan">
+  <meta name="citation_author" content="Varma, Manik">
+  <meta name="citation_publication_date" content="2026">
+
+  <title>MoVE: Mixture-of-Vocabulary-Experts</title>
+  <link rel="icon" href="/favicon.ico" />
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Scripts -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script defer src="static/js/move-interactive.js"></script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning",
+    "description": "MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer.",
+    "author": [
+      { "@type": "Person", "name": "Karan Uppal", "affiliation": { "@type": "Organization", "name": "Microsoft Research" } },
+      { "@type": "Person", "name": "Nagarajan Natarajan", "affiliation": { "@type": "Organization", "name": "Microsoft Research" } },
+      { "@type": "Person", "name": "Manik Varma", "affiliation": { "@type": "Organization", "name": "Microsoft Research" } }
+    ],
+    "datePublished": "2026",
+    "isAccessibleForFree": true,
+    "keywords": ["vocabulary scaling", "Mixture-of-Experts", "text embeddings", "encoder models", "MTEB"]
+  }
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$','$'], ['\\(','\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning</h1>
+            <p class="subtitle is-5 publication-venue">ICLR 2027</p>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://karan-uppal3.github.io/">Karan Uppal</a>,</span>
+              <span class="author-block">
+                <a href="https://www.microsoft.com/en-us/research/people/nagarajn/">Nagarajan Natarajan</a>,</span>
+              <span class="author-block">
+                <a href="http://manikvarma.org/">Manik Varma</a></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Microsoft Research India</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- arXiv link -->
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+                </span>
+
+                <!-- GitHub link -->
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEASER ==================== -->
+  <section class="hero teaser">
+    <div class="container is-max-widescreen">
+      <div class="hero-body">
+        <img src="static/images/MoET_diagram.png" alt="MoVE architecture overview" loading="lazy" class="teaser-image" style="width: 100%;">
+        <h2 class="subtitle has-text-centered" style="margin-top: 1.5rem;">
+          <strong>MoVE</strong> uses a Mixture-of-Experts layer to map a large routing vocabulary onto a smaller base vocabulary, enabling effective vocabulary scaling up to 500k tokens for encoder-only models with no additional inference cost.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KEY FINDINGS ==================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3 has-text-centered">Key Findings</h2>
+          <div class="takeaways">
+            <div class="takeaway-item">
+              <span class="takeaway-number">1</span>
+              <p><strong>Vocabulary size depends on data scale.</strong> The optimal vocabulary size is determined by the training dataset size. Smaller vocabularies (5k) excel in low-data regimes, while larger vocabularies (30k+) require more data to overcome under-training of rare tokens.</p>
+            </div>
+            <div class="takeaway-item">
+              <span class="takeaway-number">2</span>
+              <p><strong>MoVE enables effective vocabulary scaling.</strong> By modeling a large vocabulary as a function of a smaller base vocabulary using specialized MoE experts, MoVE consistently outperforms naive vocabulary scaling across all MTEB tasks.</p>
+            </div>
+            <div class="takeaway-item">
+              <span class="takeaway-number">3</span>
+              <p><strong>Comparable with 3&times; deeper models.</strong> A 4-layer BERT with MoVE (500k vocab) achieves performance comparable to a 12-layer BERT with standard 30k vocabulary, demonstrating that vocabulary scaling can substitute for depth.</p>
+            </div>
+            <div class="takeaway-item">
+              <span class="takeaway-number">4</span>
+              <p><strong>Lower inference latency.</strong> Larger vocabularies produce shorter sequences. Combined with offline expert computation, MoVE delivers &gt;35% relative speedup in large-batch settings with no quality loss.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOTIVATION ==================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">How does performance of an encoder-only model vary with vocabulary size & training data?</h2>
+          <div class="content has-text-justified">
+            <p>
+              We train models across vocabulary sizes (1k&ndash;100k) and dataset sizes (1M&ndash;30M sentence pairs) and arrive at two key observations:
+            </p>
+          </div>
+          <div class="takeaways" style="margin-bottom: 1.5rem;">
+            <div class="takeaway-item takeaway-motivation">
+              <span class="takeaway-number takeaway-number-motivation">1</span>
+              <p><strong>Optimal vocabulary scales with data.</strong> The optimal vocabulary size is dependent on the scale of the training dataset. Increasing the dataset size shifts the optimal vocabulary toward larger values &mdash; at 5M pairs, 5k tokens perform best; at 30M pairs, 30k tokens take the lead.</p>
+            </div>
+            <div class="takeaway-item takeaway-motivation">
+              <span class="takeaway-number takeaway-number-motivation">2</span>
+              <p><strong>Large vocabularies need large datasets.</strong> Larger vocabularies tend to yield higher performance when sufficient training data is available. However, they introduce a long tail of rare tokens that receive few gradient updates and remain under-trained. Without enough data to cover these tail tokens, large vocabularies <em>degrade</em> performance.</p>
+            </div>
+          </div>
+          <div class="content has-text-justified">
+            <p>
+              In practice, scaling datasets to cover every tail token is expensive and technically challenging. <strong>MoVE addresses this by modeling a large vocabulary as a function of a smaller, well-trained base vocabulary</strong> &mdash; enabling the benefits of large vocabularies without requiring proportionately large datasets.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-10 has-text-centered">
+          <div id="vocab-chart-container" style="width:100%;border:1px solid #e2e8f0;border-radius:12px;background:#fafbfc;padding:0.5rem;">
+            <svg id="vocab-chart-svg"></svg>
+          </div>
+          <div id="vocab-tooltip" class="graph-tooltip"></div>
+          <p class="subtitle is-6" style="margin-top: 1rem; color: #64748b;">
+            Performance of encoder-only models as a function of vocabulary size and pretraining dataset size. Hover over bars for details. Best value per dataset size is highlighted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== METHOD ==================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Proposed Method: MoVE Architecture</h2>
+          <div class="content has-text-justified">
+            <p>
+              MoVE modifies the embedding layer of encoder-only models. It defines a small <strong>base vocabulary</strong> $V_s$ (e.g., 30k tokens) and a much larger <strong>routing vocabulary</strong> $V_l$ (up to 500k), where each routing token can be decomposed into constituent base tokens. A Mixture-of-Experts (MoE) layer assigns groups of routing tokens to specialized experts via hash-balanced routing. Each expert transforms the constituent base embeddings and aggregates them into a single embedding for the routing token.
+            </p>
+            <p>
+              Crucially, once training is complete, all routing vocabulary embeddings can be <strong>precomputed offline</strong> and stored as a lookup table. At inference time, the MoE layer is removed entirely &mdash; adding <strong>zero additional latency</strong>. In fact, larger vocabularies produce shorter token sequences, leading to &gt;35% speedup in large-batch settings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE EXPERT ROUTING VIZ ==================== -->
+  <section class="section">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <h2 class="title is-3">Interactive Expert Routing Visualization</h2>
+          <p class="subtitle is-6" style="margin-bottom: 1rem;">Type a sentence to see how tokens from the routing vocabulary are decomposed into base vocabulary tokens and assigned to experts.</p>
+          <div class="routing-input-container" style="max-width: 700px; margin: 0 auto 1.5rem;">
+            <div class="field has-addons has-addons-centered">
+              <div class="control is-expanded">
+                <input class="input" type="text" id="routing-input" placeholder="e.g., Mercedes benz car showroom" value="Mercedes benz car showroom">
+              </div>
+              <div class="control">
+                <button class="button is-dark" id="routing-btn" onclick="runRoutingVisualization()">Visualize</button>
+              </div>
+            </div>
+          </div>
+          <div id="routing-viz-container" style="position:relative;width:100%;min-height:480px;border:1px solid #e2e8f0;border-radius:12px;background:#fafbfc;overflow:hidden;padding:1.5rem;">
+            <svg id="routing-viz-svg" style="width:100%;"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KEY RESULTS ==================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Result: Comparable with 3&times; Deeper Models<br>with 35% Lower Latency</h2>
+          <div class="content has-text-justified">
+            <p>
+              A 4-layer BERT with MoVE and a 500k routing vocabulary achieves performance on the MTEB benchmark comparable to &mdash; and in some cases exceeding &mdash; a 12-layer BERT with a standard 30k vocabulary. Additionally, larger vocabularies produce shorter sequences, and since MoVE embeddings can be precomputed offline, inference latency <strong>decreases</strong> &mdash; delivering over 35% speedup at batch size 256.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="columns is-centered" style="margin-top: 1rem;">
+        <div class="column is-5 has-text-centered">
+          <div class="figure-card">
+            <img src="static/images/3x_deeper.png" alt="MoVE vs 3x deeper model" loading="lazy">
+            <p class="figure-caption">MoVE with 500k vocabulary matches or exceeds a 3&times; deeper model with standard 30k vocabulary on MTEB.</p>
+          </div>
+        </div>
+        <div class="column is-5 has-text-centered">
+          <div class="figure-card">
+            <div id="latency-chart-container" style="width:100%;">
+              <svg id="latency-chart-svg"></svg>
+            </div>
+            <div id="latency-tooltip" class="graph-tooltip"></div>
+            <p class="figure-caption">Inference latency (corpus encoding) on MS MARCO. MoVE delivers &gt;35% speedup at batch size 256 due to shorter sequences and offline embedding computation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BibTeX ==================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@article{uppal2026move,
+  title={MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning},
+  author={Karan Uppal and Nagarajan Natarajan and Manik Varma},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              Built using the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </main>
+</body>
+</html>
