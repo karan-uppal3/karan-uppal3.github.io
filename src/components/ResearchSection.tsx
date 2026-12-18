@@ -19,6 +19,7 @@ const publications = [
     description: "Enabling large vocabularies in encoder-only models, boosting performance and reducing latency",
     links: [
       { text: "Project Page", url: "/move/" },
+      { text: "Code", url: "https://github.com/karan-uppal3/move" },
     ],
     thumbnail: moveImg,
     hoverMedia: moveImg,
