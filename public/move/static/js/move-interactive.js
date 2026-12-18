@@ -124,8 +124,6 @@ function renderResultsTable(model) {
   container.appendChild(table);
 }
 
-// ==================== EXPERT ROUTING VISUALIZATION ====================
-
 // ==================== VOCAB VS DATA INTERACTIVE CHART ====================
 
 const VOCAB_DATA = {
@@ -182,9 +180,6 @@ function renderVocabChart() {
     .attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', '#64748b')
     .attr('font-family', 'Inter, sans-serif').text('Avg. nDCG@10 (BEIR)');
 
-  // Tooltip
-  const tooltip = d3.select('#vocab-tooltip');
-
   // Find best per dataset size
   const bestPerDS = VOCAB_DATA.datasetSizes.map((_, di) => {
     let best = -Infinity;
@@ -202,22 +197,9 @@ function renderVocabChart() {
       const barH = chartH - y(val);
       const isBest = val === bestPerDS[di];
 
-      const bar = batchGroup.append('rect')
+      batchGroup.append('rect')
         .attr('x', barX).attr('y', y(val)).attr('width', x1.bandwidth()).attr('height', barH)
-        .attr('rx', 3).attr('fill', vocab.color).attr('opacity', 0.85)
-        .style('cursor', 'pointer');
-
-      // Hover effects
-      bar.on('mouseover', function(event) {
-        d3.select(this).attr('opacity', 1).attr('stroke', '#1e293b').attr('stroke-width', 1.5);
-        tooltip.style('display', 'block')
-          .html(`<strong>${vocab.name} vocabulary</strong><br>${ds} pairs: <strong>${val.toFixed(1)}</strong> nDCG@10${isBest ? ' ★ best' : ''}`)
-          .style('left', (event.pageX + 12) + 'px')
-          .style('top', (event.pageY - 28) + 'px');
-      }).on('mouseout', function() {
-        d3.select(this).attr('opacity', 0.85).attr('stroke', 'none');
-        tooltip.style('display', 'none');
-      });
+        .attr('rx', 3).attr('fill', vocab.color).attr('opacity', 0.85);
 
       // Value label
       batchGroup.append('text')
@@ -240,6 +222,137 @@ function renderVocabChart() {
   });
 }
 
+// ==================== 3x DEEPER CHART ====================
+
+// Shared height for the two side-by-side result charts
+const RESULT_CHART_HEIGHT = 340;
+
+// Avg. MTEB score (47 tasks). Values from RESULTS_DATA ("Avg." column); at 30k all
+// MoVE variants are the plain 30k model.
+const DEEPER_DATA = {
+  vocabSizes: ['30k', '200k', '500k'],
+  reference: { value: 57.20, label: '12 layers, 30k vocab' },
+  models: [
+    { name: '12-layer + MoVE', color: '#4a6fa5', scores: [57.20, 58.50, 58.94] },
+    { name: '4-layer + MoVE', color: '#e15759', scores: [55.93, 56.68, 57.23] },
+    { name: '4-layer, naive', color: '#94a3b8', scores: [55.93, 55.61, 54.65] },
+  ]
+};
+
+function renderDeeperChart() {
+  const container = document.getElementById('deeper-chart-container');
+  if (!container) return;
+
+  const width = container.clientWidth;
+  const height = RESULT_CHART_HEIGHT;
+  const margin = { top: 50, right: 30, bottom: 55, left: 55 };
+  const chartW = width - margin.left - margin.right;
+  const chartH = height - margin.top - margin.bottom;
+
+  const svg = d3.select('#deeper-chart-svg');
+  svg.selectAll('*').remove();
+  svg.attr('viewBox', `0 0 ${width} ${height}`).attr('width', width).attr('height', height);
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scalePoint().domain(DEEPER_DATA.vocabSizes).range([0, chartW]).padding(0.3);
+  const y = d3.scaleLinear().domain([54, 60]).range([chartH, 0]);
+
+  // Gridlines
+  g.selectAll('.grid-line')
+    .data(y.ticks(6)).enter().append('line')
+    .attr('x1', 0).attr('x2', chartW)
+    .attr('y1', d => y(d)).attr('y2', d => y(d))
+    .attr('stroke', '#e2e8f0').attr('stroke-dasharray', '2,2');
+
+  // Axes
+  g.append('g').attr('transform', `translate(0,${chartH})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(10))
+    .selectAll('text').style('font-size', '12px').style('font-family', 'Inter, sans-serif');
+  g.append('g').call(d3.axisLeft(y).ticks(6))
+    .selectAll('text').style('font-size', '11px').style('font-family', 'Inter, sans-serif');
+
+  svg.append('text')
+    .attr('x', margin.left + chartW / 2).attr('y', height - 6)
+    .attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', '#64748b')
+    .attr('font-family', 'Inter, sans-serif').text('Vocabulary Size');
+  svg.append('text')
+    .attr('transform', 'rotate(-90)').attr('x', -(margin.top + chartH / 2)).attr('y', 14)
+    .attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', '#64748b')
+    .attr('font-family', 'Inter, sans-serif').text('Avg. MTEB score (47 tasks)');
+
+  // Reference: the 3x deeper model with a standard vocabulary
+  const refY = y(DEEPER_DATA.reference.value);
+  g.append('line')
+    .attr('x1', 0).attr('x2', chartW).attr('y1', refY).attr('y2', refY)
+    .attr('stroke', '#10b981').attr('stroke-width', 1.5).attr('stroke-dasharray', '6,4');
+  g.append('text')
+    .attr('x', x('200k')).attr('y', refY - 7).attr('text-anchor', 'middle')
+    .attr('font-size', '10.5px').attr('font-weight', '600').attr('fill', '#10b981')
+    .attr('font-family', 'Inter, sans-serif')
+    .attr('stroke', '#fff').attr('stroke-width', 3).attr('paint-order', 'stroke')
+    .text(`${DEEPER_DATA.reference.label} (3\u00d7 deeper)`);
+
+  DEEPER_DATA.models.forEach(model => {
+    const lineData = DEEPER_DATA.vocabSizes.map((v, i) => ({
+      x: x(v), y: y(model.scores[i]), val: model.scores[i], v
+    }));
+
+    g.append('path')
+      .datum(lineData)
+      .attr('d', d3.line().x(d => d.x).y(d => d.y))
+      .attr('fill', 'none')
+      .attr('stroke', model.color)
+      .attr('stroke-width', 2.5)
+      .attr('stroke-linejoin', 'round');
+
+    g.selectAll(null)
+      .data(lineData).enter().append('circle')
+      .attr('cx', d => d.x).attr('cy', d => d.y)
+      .attr('r', 5).attr('fill', model.color).attr('stroke', '#fff').attr('stroke-width', 2);
+  });
+
+  // Value labels. Where models share a value (all start from the same 30k model)
+  // label it once; the lowest value at each size goes below its point.
+  DEEPER_DATA.vocabSizes.forEach((v, i) => {
+    const seen = new Set();
+    const vals = DEEPER_DATA.models.map(m => m.scores[i]);
+    const lowest = Math.min(...vals);
+    DEEPER_DATA.models.forEach(model => {
+      const val = model.scores[i];
+      if (seen.has(val)) return;
+      seen.add(val);
+      const shared = vals.filter(x => x === val).length > 1;
+      // a label above the point would sit on the reference line: put it below instead
+      const hitsRef = refY > y(val) - 24 && refY < y(val) - 6;
+      g.append('text')
+        .attr('x', x(v)).attr('y', val === lowest || hitsRef ? y(val) + 20 : y(val) - 12)
+        .attr('text-anchor', 'middle').attr('font-size', '11px')
+        .attr('fill', shared ? '#475569' : model.color).attr('font-weight', '600')
+        .attr('font-family', 'Inter, sans-serif')
+        .attr('stroke', '#fff').attr('stroke-width', 3).attr('paint-order', 'stroke')
+        .text(val.toFixed(2));
+    });
+  });
+
+  // Legend, wrapping onto extra rows when the chart is narrow
+  const legend = svg.append('g').attr('transform', `translate(${margin.left + 10}, 8)`);
+  let lx = 0, ly = 0;
+  DEEPER_DATA.models.forEach(model => {
+    const lg = legend.append('g');
+    lg.append('line').attr('x1', 0).attr('y1', 6).attr('x2', 20).attr('y2', 6)
+      .attr('stroke', model.color).attr('stroke-width', 2.5);
+    lg.append('circle').attr('cx', 10).attr('cy', 6).attr('r', 4)
+      .attr('fill', model.color).attr('stroke', '#fff').attr('stroke-width', 1.5);
+    const t = lg.append('text').attr('x', 26).attr('y', 10).attr('font-size', '11px')
+      .attr('fill', '#475569').attr('font-family', 'Inter, sans-serif').text(model.name);
+    const w = 26 + t.node().getComputedTextLength() + 18;
+    if (lx > 0 && lx + w > chartW) { lx = 0; ly += 16; }
+    lg.attr('transform', `translate(${lx}, ${ly})`);
+    lx += w;
+  });
+}
+
 // ==================== LATENCY SPEEDUP CHART ====================
 
 const LATENCY_DATA = {
@@ -255,12 +368,8 @@ function renderLatencyChart() {
   if (!container) return;
 
   const width = container.clientWidth;
-  // Match the height of the adjacent 3x_deeper image if available
-  const adjacentImg = document.querySelector('img[alt="MoVE vs 3x deeper model"]');
-  const height = adjacentImg && adjacentImg.naturalHeight > 0
-    ? Math.round(adjacentImg.clientHeight)
-    : 300;
-  const margin = { top: 30, right: 30, bottom: 55, left: 55 };
+  const height = RESULT_CHART_HEIGHT;
+  const margin = { top: 50, right: 30, bottom: 55, left: 55 };
   const chartW = width - margin.left - margin.right;
   const chartH = height - margin.top - margin.bottom;
 
@@ -299,9 +408,6 @@ function renderLatencyChart() {
     .attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', '#64748b')
     .attr('font-family', 'Inter, sans-serif').text('Latency (ms / batch)');
 
-  // Tooltip
-  const tooltip = d3.select('#latency-tooltip');
-
   // Draw lines and points for each model
   LATENCY_DATA.models.forEach(model => {
     const lineData = LATENCY_DATA.batchSizes.map((bs, i) => ({
@@ -322,24 +428,15 @@ function renderLatencyChart() {
     g.selectAll(`.dot-${model.name.replace(/[^a-z0-9]/gi, '')}`)
       .data(lineData).enter().append('circle')
       .attr('cx', d => d.x).attr('cy', d => d.y)
-      .attr('r', 5).attr('fill', model.color).attr('stroke', '#fff').attr('stroke-width', 2)
-      .style('cursor', 'pointer')
-      .on('mouseover', function(event, d) {
-        d3.select(this).attr('r', 7);
-        tooltip.style('display', 'block')
-          .html(`<strong>${model.name}</strong><br>Batch ${d.bs}: ${d.val.toFixed(2)} ms`)
-          .style('left', (event.pageX + 12) + 'px')
-          .style('top', (event.pageY - 28) + 'px');
-      })
-      .on('mouseout', function() {
-        d3.select(this).attr('r', 5);
-        tooltip.style('display', 'none');
-      });
+      .attr('r', 5).attr('fill', model.color).attr('stroke', '#fff').attr('stroke-width', 2);
 
-    // Value labels at each point
-    lineData.forEach(d => {
+    // Value labels: at each batch size the higher value is labelled above its point,
+    // the lower one below, so close values don't collide
+    lineData.forEach((d, i) => {
+      const isLowest = d.val === Math.min(...LATENCY_DATA.models.map(m => m.corpus[i]));
       g.append('text')
-        .attr('x', d.x).attr('y', d.y - 12)
+        .attr('x', d.x).attr('y', isLowest ? d.y + 20 : d.y - 12)
+        .attr('stroke', '#fff').attr('stroke-width', 3).attr('paint-order', 'stroke')
         .attr('text-anchor', 'middle').attr('font-size', '11px')
         .attr('fill', model.color).attr('font-weight', '600')
         .attr('font-family', 'Inter, sans-serif')
@@ -381,7 +478,7 @@ function renderLatencyChart() {
     .text('faster');
 
   // Legend
-  const legend = svg.append('g').attr('transform', `translate(${margin.left + 10}, ${margin.top - 18})`);
+  const legend = svg.append('g').attr('transform', `translate(${margin.left + 10}, 8)`);
   LATENCY_DATA.models.forEach((model, i) => {
     const lg = legend.append('g').attr('transform', `translate(${i * 160}, 0)`);
     lg.append('line').attr('x1', 0).attr('y1', 6).attr('x2', 20).attr('y2', 6)
@@ -390,279 +487,6 @@ function renderLatencyChart() {
       .attr('fill', model.color).attr('stroke', '#fff').attr('stroke-width', 1.5);
     lg.append('text').attr('x', 26).attr('y', 10).attr('font-size', '11px')
       .attr('fill', '#475569').attr('font-family', 'Inter, sans-serif').text(model.name);
-  });
-}
-
-// Simulated vocabulary decomposition and expert assignment
-// In reality this would come from a tokenizer; here we simulate it for demonstration
-const SIMULATED_VOCAB = {
-  "mercedes": { base: ["mer", "ce", "des"], expert: 359 },
-  "benz": { base: ["benz"], expert: 142 },
-  "car": { base: ["car"], expert: 19 },
-  "showroom": { base: ["show", "room"], expert: 762 },
-  "transformer": { base: ["trans", "form", "er"], expert: 501 },
-  "language": { base: ["lang", "ua", "ge"], expert: 88 },
-  "model": { base: ["mod", "el"], expert: 205 },
-  "vocabulary": { base: ["voc", "ab", "ul", "ary"], expert: 433 },
-  "embedding": { base: ["em", "bed", "ding"], expert: 612 },
-  "encoder": { base: ["en", "co", "der"], expert: 77 },
-  "mixture": { base: ["mix", "ture"], expert: 318 },
-  "expert": { base: ["ex", "pert"], expert: 55 },
-  "token": { base: ["to", "ken"], expert: 291 },
-  "representation": { base: ["re", "pre", "sent", "ation"], expert: 144 },
-  "learning": { base: ["learn", "ing"], expert: 367 },
-  "neural": { base: ["neur", "al"], expert: 488 },
-  "network": { base: ["net", "work"], expert: 203 },
-  "attention": { base: ["at", "ten", "tion"], expert: 92 },
-  "scaling": { base: ["scal", "ing"], expert: 156 },
-  "training": { base: ["train", "ing"], expert: 445 },
-  "inference": { base: ["in", "fer", "ence"], expert: 278 },
-  "retrieval": { base: ["re", "triev", "al"], expert: 519 },
-  "search": { base: ["search"], expert: 34 },
-  "document": { base: ["doc", "um", "ent"], expert: 661 },
-  "query": { base: ["quer", "y"], expert: 113 },
-  "sentence": { base: ["sent", "ence"], expert: 389 },
-  "contrastive": { base: ["con", "trast", "ive"], expert: 247 },
-  "the": { base: ["the"], expert: 2 },
-  "is": { base: ["is"], expert: 1 },
-  "a": { base: ["a"], expert: 1 },
-  "of": { base: ["of"], expert: 2 },
-  "in": { base: ["in"], expert: 3 },
-  "for": { base: ["for"], expert: 5 },
-  "and": { base: ["and"], expert: 3 },
-  "to": { base: ["to"], expert: 2 },
-  "with": { base: ["with"], expert: 7 },
-  "deep": { base: ["deep"], expert: 189 },
-  "text": { base: ["text"], expert: 42 },
-  "input": { base: ["in", "put"], expert: 166 },
-  "output": { base: ["out", "put"], expert: 167 },
-  "batch": { base: ["batch"], expert: 231 },
-  "size": { base: ["size"], expert: 98 },
-  "data": { base: ["da", "ta"], expert: 301 },
-  "performance": { base: ["per", "form", "ance"], expert: 472 },
-  "bert": { base: ["bert"], expert: 11 },
-  "hello": { base: ["hel", "lo"], expert: 412 },
-  "world": { base: ["world"], expert: 58 },
-  "information": { base: ["in", "form", "ation"], expert: 533 },
-  "benchmark": { base: ["bench", "mark"], expert: 716 },
-};
-
-// Expert color palette (hash-based, deterministic)
-function expertColor(expertId) {
-  const colors = [
-    '#4e79a7', '#f28e2b', '#e15759', '#76b7b2', '#59a14f',
-    '#edc948', '#b07aa1', '#ff9da7', '#9c755f', '#bab0ac',
-    '#86bcb6', '#8cd17d', '#b6992d', '#499894', '#d37295',
-    '#a0cbe8', '#ffbe7d', '#8b8b8b', '#d4a6c8', '#fabfd2'
-  ];
-  return colors[expertId % colors.length];
-}
-
-function tokenize(text) {
-  const words = text.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(w => w);
-  return words.map(word => {
-    if (SIMULATED_VOCAB[word]) {
-      return { token: word, ...SIMULATED_VOCAB[word] };
-    }
-    // Fallback: simulate decomposition
-    const base = [];
-    let remaining = word;
-    while (remaining.length > 0) {
-      const chunkSize = Math.min(2 + Math.floor(Math.random() * 3), remaining.length);
-      base.push(remaining.slice(0, chunkSize));
-      remaining = remaining.slice(chunkSize);
-    }
-    // Hash to get a deterministic expert
-    let hash = 0;
-    for (let i = 0; i < word.length; i++) {
-      hash = ((hash << 5) - hash + word.charCodeAt(i)) & 0x7fffffff;
-    }
-    return { token: word, base, expert: hash % 1000 };
-  });
-}
-
-function runRoutingVisualization() {
-  const input = document.getElementById('routing-input').value.trim();
-  if (!input) return;
-
-  const tokens = tokenize(input);
-  const svg = d3.select('#routing-viz-svg');
-  svg.selectAll('*').remove();
-
-  const containerEl = document.getElementById('routing-viz-container');
-  const width = containerEl.clientWidth - 48;
-  const tokenCount = tokens.length;
-
-  // Layout: 5 rows showing the full pipeline
-  const row1Y = 45;   // Row 1: Routing vocab tokens (Vl)
-  const row2Y = 130;  // Row 2: Base vocab tokens (Vs) — decomposition
-  const row3Y = 215;  // Row 3: Embedding lookup (Evs)
-  const row4Y = 300;  // Row 4: Expert processing
-  const row5Y = 385;  // Row 5: Aggregated output embedding (Evl)
-  const svgHeight = 440;
-
-  const tokenSpacing = Math.min(180, (width - 60) / tokenCount);
-  const startX = Math.max(100, (width - (tokenCount - 1) * tokenSpacing) / 2);
-
-  svg.attr('viewBox', `0 0 ${width} ${svgHeight}`).attr('height', svgHeight);
-
-  // Define arrowhead marker
-  svg.append('defs').append('marker')
-    .attr('id', 'arrowhead').attr('viewBox', '0 0 10 7')
-    .attr('refX', 10).attr('refY', 3.5)
-    .attr('markerWidth', 8).attr('markerHeight', 6)
-    .attr('orient', 'auto')
-    .append('polygon').attr('points', '0 0, 10 3.5, 0 7').attr('fill', '#94a3b8');
-
-  // Row labels (left side)
-  const labelX = 8;
-  const labels = [
-    { y: row1Y, text: 'Routing Vocab (Vₗ)', sub: 'tokenize with large vocab' },
-    { y: row2Y, text: 'Decompose → Base Vocab (Vₛ)', sub: '' },
-    { y: row3Y, text: 'Embedding Lookup (E_Vₛ)', sub: 'look up base embeddings' },
-    { y: row4Y, text: 'Expert Processing', sub: 'expert transforms embeddings' },
-    { y: row5Y, text: 'Output Embedding (E_Vₗ)', sub: 'mean-pool → routing embedding' },
-  ];
-  labels.forEach(l => {
-    svg.append('text').attr('x', labelX).attr('y', l.y - 18)
-      .attr('class', 'routing-label').text(l.text);
-  });
-
-  // Horizontal separator lines between rows
-  [row1Y + 22, row2Y + 22, row3Y + 22, row4Y + 22].forEach(y => {
-    svg.append('line').attr('x1', 0).attr('y1', y).attr('x2', width).attr('y2', y)
-      .attr('stroke', '#e2e8f0').attr('stroke-dasharray', '4,4');
-  });
-
-  tokens.forEach((tok, i) => {
-    const cx = startX + i * tokenSpacing;
-    const color = expertColor(tok.expert);
-
-    // ── Row 1: Routing vocab token ──
-    svg.append('rect')
-      .attr('x', cx - 48).attr('y', row1Y - 15).attr('width', 96).attr('height', 30)
-      .attr('rx', 6).attr('fill', color).attr('opacity', 0.15)
-      .attr('stroke', color).attr('stroke-width', 1.5);
-    svg.append('text')
-      .attr('x', cx).attr('y', row1Y + 5).attr('text-anchor', 'middle')
-      .attr('class', 'routing-token-text').text(tok.token);
-
-    // Arrow: row1 → row2
-    svg.append('line')
-      .attr('x1', cx).attr('y1', row1Y + 15)
-      .attr('x2', cx).attr('y2', row2Y - 18)
-      .attr('stroke', '#94a3b8').attr('stroke-width', 1.2)
-      .attr('marker-end', 'url(#arrowhead)');
-
-    // ── Row 2: Base vocab tokens ──
-    const baseSpacing = Math.min(38, 80 / tok.base.length);
-    const baseStartX = cx - ((tok.base.length - 1) * baseSpacing) / 2;
-
-    tok.base.forEach((bt, j) => {
-      const bx = baseStartX + j * baseSpacing;
-
-      // Base token pill
-      svg.append('rect')
-        .attr('x', bx - 22).attr('y', row2Y - 12).attr('width', 44).attr('height', 24)
-        .attr('rx', 4).attr('fill', '#fff').attr('stroke', color).attr('stroke-width', 1);
-      svg.append('text')
-        .attr('x', bx).attr('y', row2Y + 4).attr('text-anchor', 'middle')
-        .attr('class', 'routing-base-text').text(bt);
-
-      // Arrow: row2 → row3 (embedding lookup)
-      svg.append('line')
-        .attr('x1', bx).attr('y1', row2Y + 12)
-        .attr('x2', bx).attr('y2', row3Y - 16)
-        .attr('stroke', '#94a3b8').attr('stroke-width', 1).attr('stroke-dasharray', '3,2')
-        .attr('marker-end', 'url(#arrowhead)');
-
-      // ── Row 3: Embedding vector (small bar visualization) ──
-      const embW = 36, embH = 18;
-      const embX = bx - embW / 2;
-      // Draw a mini embedding bar
-      svg.append('rect')
-        .attr('x', embX).attr('y', row3Y - embH / 2).attr('width', embW).attr('height', embH)
-        .attr('rx', 3).attr('fill', color).attr('opacity', 0.25)
-        .attr('stroke', color).attr('stroke-width', 0.8);
-      // Mini bars inside to suggest a vector
-      const numBars = 5;
-      const barW = (embW - 6) / numBars;
-      for (let b = 0; b < numBars; b++) {
-        const barH = 3 + Math.abs(Math.sin(bt.charCodeAt(0) * 0.7 + b * 1.3)) * (embH - 6);
-        svg.append('rect')
-          .attr('x', embX + 3 + b * barW).attr('y', row3Y + embH / 2 - barH - 1)
-          .attr('width', barW - 1.5).attr('height', barH)
-          .attr('rx', 1).attr('fill', color).attr('opacity', 0.6);
-      }
-      // label
-      svg.append('text')
-        .attr('x', bx).attr('y', row3Y + embH / 2 + 12).attr('text-anchor', 'middle')
-        .attr('font-size', '10px').attr('fill', '#64748b').attr('font-family', 'Inter, sans-serif')
-        .text(`e(${bt})`);
-
-      // Arrow: row3 → row4 (feed into expert)
-      svg.append('line')
-        .attr('x1', bx).attr('y1', row3Y + embH / 2 + 12)
-        .attr('x2', cx).attr('y2', row4Y - 18)
-        .attr('stroke', color).attr('stroke-width', 1.2).attr('opacity', 0.6)
-        .attr('marker-end', 'url(#arrowhead)');
-    });
-
-    // ── Row 4: Expert box ──
-    svg.append('rect')
-      .attr('x', cx - 45).attr('y', row4Y - 16).attr('width', 90).attr('height', 32)
-      .attr('rx', 6).attr('fill', color).attr('opacity', 0.85);
-    svg.append('text')
-      .attr('x', cx).attr('y', row4Y + 5).attr('text-anchor', 'middle')
-      .attr('class', 'routing-expert-text').text(`Expert ${tok.expert}`);
-
-    // Arrow: row4 → row5 with "mean pool" label
-    svg.append('line')
-      .attr('x1', cx).attr('y1', row4Y + 16)
-      .attr('x2', cx).attr('y2', row5Y - 18)
-      .attr('stroke', color).attr('stroke-width', 1.5)
-      .attr('marker-end', 'url(#arrowhead)');
-    svg.append('text')
-      .attr('x', cx + 8).attr('y', (row4Y + 16 + row5Y - 18) / 2 + 3)
-      .attr('font-size', '9.5px').attr('fill', '#64748b').attr('font-family', 'Inter, sans-serif')
-      .attr('font-style', 'italic')
-      .text('aggregate');
-
-    // ── Row 5: Output embedding (larger, final) ──
-    const outW = 60, outH = 22;
-    svg.append('rect')
-      .attr('x', cx - outW / 2).attr('y', row5Y - outH / 2).attr('width', outW).attr('height', outH)
-      .attr('rx', 5).attr('fill', color).attr('opacity', 0.3)
-      .attr('stroke', color).attr('stroke-width', 1.5);
-    // Mini bars for output embedding
-    const outBars = 8;
-    const outBarW = (outW - 6) / outBars;
-    for (let b = 0; b < outBars; b++) {
-      const barH = 3 + Math.abs(Math.sin(tok.token.charCodeAt(0) * 0.5 + b * 0.9)) * (outH - 6);
-      svg.append('rect')
-        .attr('x', cx - outW / 2 + 3 + b * outBarW).attr('y', row5Y + outH / 2 - barH - 1)
-        .attr('width', outBarW - 1.5).attr('height', barH)
-        .attr('rx', 1).attr('fill', color).attr('opacity', 0.7);
-    }
-    svg.append('text')
-      .attr('x', cx).attr('y', row5Y + outH / 2 + 13).attr('text-anchor', 'middle')
-      .attr('font-size', '11px').attr('fill', color).attr('font-weight', '600')
-      .attr('font-family', 'Inter, sans-serif')
-      .text(`E(${tok.token})`);
-  });
-}
-
-// ==================== t-SNE TOGGLE ====================
-
-function setupTsneToggle() {
-  document.querySelectorAll('.tsne-toggle-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tsne-toggle-btn').forEach(b => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const view = btn.dataset.view;
-      document.getElementById('tsne-all-view').style.display = view === 'all' ? '' : 'none';
-      document.getElementById('tsne-single-view').style.display = view === 'single' ? '' : 'none';
-    });
   });
 }
 
@@ -684,24 +508,15 @@ function setupResultsToggle() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderVocabChart();
+  renderDeeperChart();
   renderLatencyChart();
   setupResultsToggle();
-  setupTsneToggle();
 
-  // Re-render latency chart once the adjacent image loads to match its height
-  const adjacentImg = document.querySelector('img[alt="MoVE vs 3x deeper model"]');
-  if (adjacentImg) {
-    adjacentImg.addEventListener('load', () => renderLatencyChart());
-  }
-
-  // Auto-run routing visualization with default text
-  setTimeout(() => {
-    runRoutingVisualization();
-  }, 300);
 
   // Re-render charts on resize
   window.addEventListener('resize', () => {
     renderVocabChart();
+    renderDeeperChart();
     renderLatencyChart();
   });
 });

@@ -16,42 +16,32 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
   <meta property="og:description" content="MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer, outperforming naive vocabulary scaling and 3x deeper models on MTEB.">
-  <meta property="og:url" content="https://karan-uppal3.github.io/move/">
-  <meta property="og:image" content="https://karan-uppal3.github.io/move/static/images/MoET_diagram.png">
-  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="og:url" content="https://karanuppal.in/move/">
+  <meta property="og:image" content="https://karanuppal.in/move/static/images/MoET_diagram.png">
   <meta property="article:author" content="Karan Uppal, Nagarajan Natarajan, Manik Varma">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
   <meta name="twitter:description" content="MoVE enables effective input vocabulary scaling for encoder-only models using a Mixture-of-Experts layer, outperforming naive vocabulary scaling and 3x deeper models on MTEB.">
-  <meta name="twitter:image" content="https://karan-uppal3.github.io/move/static/images/MoET_diagram.png">
+  <meta name="twitter:image" content="https://karanuppal.in/move/static/images/MoET_diagram.png">
 
   <!-- Academic/Research Specific -->
   <meta name="citation_title" content="MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning">
   <meta name="citation_author" content="Uppal, Karan">
   <meta name="citation_author" content="Natarajan, Nagarajan">
   <meta name="citation_author" content="Varma, Manik">
-  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)">
 
   <title>MoVE: Mixture-of-Vocabulary-Experts</title>
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="static/images/favicon-64.png" />
+  <link rel="apple-touch-icon" href="static/images/apple-touch-icon.png" />
 
   <!-- Critical CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS -->
-  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,10 +49,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Scripts -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.min.js"></script>
-  <script defer src="static/js/bulma-slider.min.js"></script>
   <script defer src="static/js/index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script defer src="static/js/move-interactive.js"></script>
@@ -79,7 +65,7 @@
       { "@type": "Person", "name": "Nagarajan Natarajan", "affiliation": { "@type": "Organization", "name": "Microsoft Research" } },
       { "@type": "Person", "name": "Manik Varma", "affiliation": { "@type": "Organization", "name": "Microsoft Research" } }
     ],
-    "datePublished": "2026",
+    "datePublished": "2027",
     "isAccessibleForFree": true,
     "keywords": ["vocabulary scaling", "Mixture-of-Experts", "text embeddings", "encoder models", "MTEB"]
   }
@@ -97,7 +83,7 @@
 
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
+    <svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
   </button>
 
   <main id="main-content">
@@ -105,14 +91,14 @@
   <!-- ==================== HERO ==================== -->
   <section class="hero">
     <div class="hero-body">
-      <div class="container is-max-desktop">
+      <div class="container is-max-widescreen">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning</h1>
+            <h1 class="title is-1 publication-title">MoVE<img src="static/images/logo.png" alt="" class="title-logo" width="320" height="258">: <span class="nowrap">Mixture-of-Vocabulary-Experts</span> for Improved Representation Learning</h1>
             <p class="subtitle is-5 publication-venue">ICLR 2027</p>
             <div class="is-size-5 publication-authors">
               <span class="author-block">
-                <a href="https://karan-uppal3.github.io/">Karan Uppal</a>,</span>
+                <a href="https://karanuppal.in/">Karan Uppal</a>,</span>
               <span class="author-block">
                 <a href="https://www.microsoft.com/en-us/research/people/nagarajn/">Nagarajan Natarajan</a>,</span>
               <span class="author-block">
@@ -125,26 +111,8 @@
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <!-- arXiv link -->
                 <span class="link-block">
-                  <a href="#" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-                </span>
-
-                <!-- GitHub link -->
-                <span class="link-block">
-                  <a href="#" target="_blank"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                    <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                </a>
+                  <span class="button is-normal is-rounded is-static">Paper &amp; code releasing soon</span>
                 </span>
               </div>
             </div>
@@ -158,7 +126,150 @@
   <section class="hero teaser">
     <div class="container is-max-widescreen">
       <div class="hero-body">
-        <img src="static/images/MoET_diagram.png" alt="MoVE architecture overview" loading="lazy" class="teaser-image" style="width: 100%;">
+        <!-- Overview figure: small vocab vs. large vocab vs. MoVE on the same input -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <marker id="mv-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0L8 4L0 8z" fill="#94a3b8"/>
+            </marker>
+            <marker id="mv-arrow-purple" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0L8 4L0 8z" fill="#a855f7"/>
+            </marker>
+            <g id="mv-emb"><rect width="16" height="50" rx="3" style="fill:var(--mv-fill);stroke:var(--mv-stroke,none);stroke-width:1.2;stroke-dasharray:var(--mv-dash,none)"/><path d="M0 12.5H16M0 25H16M0 37.5H16" style="stroke:var(--mv-cell);fill:none"/></g>
+            <g id="mv-emb-sm"><rect width="10" height="26" rx="2" style="fill:var(--mv-fill);stroke:var(--mv-stroke,none);stroke-width:1.2;stroke-dasharray:var(--mv-dash,none)"/><path d="M0 8.7H10M0 17.3H10" style="stroke:var(--mv-cell);fill:none"/></g>
+            <g id="mv-emb-h"><rect width="48" height="14" rx="3" style="fill:var(--mv-fill);stroke:var(--mv-stroke,none);stroke-width:1.2;stroke-dasharray:var(--mv-dash,none)"/><path d="M12 0V14M24 0V14M36 0V14" style="stroke:var(--mv-cell);fill:none"/></g>
+          </defs>
+        </svg>
+
+        <div class="mv-overview" role="figure" aria-label="The same input, Mercedes benz car show room, encoded three ways: with a small vocabulary, a naively trained large vocabulary, and MoVE.">
+
+          <!-- Panel 1: small vocabulary -->
+          <div class="mv-panel">
+            <div class="mv-head">
+              <h3>Small vocabulary</h3>
+              <p>e.g. 30k tokens</p>
+            </div>
+            <svg viewBox="0 0 360 284" aria-hidden="true">
+              <g class="mv-chip">
+                <rect x="11" y="14" width="44" height="26" rx="6"/><text x="33" y="31.5">Mer</text>
+                <rect x="60" y="14" width="44" height="26" rx="6"/><text x="82" y="31.5">ce</text>
+                <rect x="109" y="14" width="44" height="26" rx="6"/><text x="131" y="31.5">des</text>
+                <rect x="158" y="14" width="44" height="26" rx="6"/><text x="180" y="31.5">benz</text>
+                <rect x="207" y="14" width="44" height="26" rx="6"/><text x="229" y="31.5">car</text>
+                <rect x="256" y="14" width="44" height="26" rx="6"/><text x="278" y="31.5">show</text>
+                <rect x="305" y="14" width="44" height="26" rx="6"/><text x="327" y="31.5">room</text>
+              </g>
+              <g class="mv-line">
+                <path d="M33 42V182" marker-end="url(#mv-arrow)"/><path d="M82 42V182" marker-end="url(#mv-arrow)"/><path d="M131 42V182" marker-end="url(#mv-arrow)"/><path d="M180 42V182" marker-end="url(#mv-arrow)"/><path d="M229 42V182" marker-end="url(#mv-arrow)"/><path d="M278 42V182" marker-end="url(#mv-arrow)"/><path d="M327 42V182" marker-end="url(#mv-arrow)"/>
+              </g>
+              <rect x="125" y="102" width="110" height="20" fill="#fff"/>
+              <text class="mv-note" x="180" y="116">embedding lookup</text>
+              <g class="mv-emb">
+                <use href="#mv-emb" x="25" y="186"/><use href="#mv-emb" x="74" y="186"/><use href="#mv-emb" x="123" y="186"/>
+                <use href="#mv-emb" x="172" y="186"/><use href="#mv-emb" x="221" y="186"/><use href="#mv-emb" x="270" y="186"/>
+                <use href="#mv-emb" x="319" y="186"/>
+              </g>
+              <text class="mv-stat is-bad" x="180" y="274">7 tokens</text>
+            </svg>
+            <ul class="mv-points">
+              <li class="is-good">Every embedding is well-trained</li>
+              <li class="is-bad">Words break into fragments, so sequences are long</li>
+            </ul>
+          </div>
+
+          <!-- Panel 2: large vocabulary, trained naively -->
+          <div class="mv-panel">
+            <div class="mv-head">
+              <h3>Large vocabulary</h3>
+              <p>e.g. 500k tokens, trained directly</p>
+            </div>
+            <svg viewBox="0 0 360 284" aria-hidden="true">
+              <g class="mv-chip">
+                <rect x="24" y="14" width="120" height="26" rx="6"/><text x="84" y="31.5">Mercedes benz</text>
+                <rect x="164" y="14" width="56" height="26" rx="6"/><text x="192" y="31.5">car</text>
+                <rect x="240" y="14" width="96" height="26" rx="6"/><text x="288" y="31.5">show room</text>
+              </g>
+              <g class="mv-line">
+                <path d="M84 42V182" marker-end="url(#mv-arrow)"/><path d="M192 42V182" marker-end="url(#mv-arrow)"/><path d="M288 42V182" marker-end="url(#mv-arrow)"/>
+              </g>
+              <rect x="125" y="102" width="110" height="20" fill="#fff"/>
+              <text class="mv-note" x="180" y="116">embedding lookup</text>
+              <g class="mv-emb">
+                <use href="#mv-emb" x="184" y="186"/>
+              </g>
+              <g class="mv-emb is-weak">
+                <use href="#mv-emb" x="76" y="186"/><use href="#mv-emb" x="280" y="186"/>
+              </g>
+              <text class="mv-note is-bad" x="84" y="252">rare: few updates</text>
+              <text class="mv-note is-bad" x="288" y="252">rare: few updates</text>
+              <text class="mv-stat is-good" x="180" y="274">3 tokens</text>
+            </svg>
+            <ul class="mv-points">
+              <li class="is-good">Whole words and phrases, so sequences are short</li>
+              <li class="is-bad">Rare tokens get few gradient updates and stay under-trained</li>
+            </ul>
+          </div>
+
+          <!-- Panel 3: MoVE -->
+          <div class="mv-panel is-ours">
+            <div class="mv-head">
+              <h3>MoVE (ours)</h3>
+              <p>500k tokens, built on a 30k base vocabulary</p>
+            </div>
+            <svg viewBox="0 0 360 284" aria-hidden="true">
+              <g class="mv-chip">
+                <rect x="24" y="14" width="120" height="26" rx="6"/><text x="84" y="31.5">Mercedes benz</text>
+                <rect x="164" y="14" width="56" height="26" rx="6"/><text x="192" y="31.5">car</text>
+                <rect x="240" y="14" width="96" height="26" rx="6"/><text x="288" y="31.5">show room</text>
+              </g>
+              <!-- split into base tokens -->
+              <g class="mv-line thin">
+                <path d="M84 40L33 62M84 40L67 62M84 40L101 62M84 40L135 62M192 40V62M288 40L266 62M288 40L310 62"/>
+              </g>
+              <g class="mv-chip is-base">
+                <rect x="18" y="62" width="30" height="22" rx="5"/><text x="33" y="77">mer</text>
+                <rect x="52" y="62" width="30" height="22" rx="5"/><text x="67" y="77">ce</text>
+                <rect x="86" y="62" width="30" height="22" rx="5"/><text x="101" y="77">des</text>
+                <rect x="120" y="62" width="30" height="22" rx="5"/><text x="135" y="77">benz</text>
+                <rect x="175" y="62" width="34" height="22" rx="5"/><text x="192" y="77">car</text>
+                <rect x="246" y="62" width="40" height="22" rx="5"/><text x="266" y="77">show</text>
+                <rect x="290" y="62" width="40" height="22" rx="5"/><text x="310" y="77">room</text>
+              </g>
+              <!-- well-trained base embeddings -->
+              <g class="mv-emb">
+                <use href="#mv-emb-sm" x="28" y="92"/><use href="#mv-emb-sm" x="62" y="92"/><use href="#mv-emb-sm" x="96" y="92"/>
+                <use href="#mv-emb-sm" x="130" y="92"/><use href="#mv-emb-sm" x="187" y="92"/><use href="#mv-emb-sm" x="261" y="92"/>
+                <use href="#mv-emb-sm" x="305" y="92"/>
+              </g>
+              <g class="mv-line thin">
+                <path d="M33 118L84 140M67 118L84 140M101 118L84 140M135 118L84 140M192 118V140M266 118L288 140M310 118L288 140"/>
+              </g>
+              <!-- experts -->
+              <g class="mv-expert">
+                <rect x="40" y="140" width="88" height="26" rx="6"/><text x="84" y="157.5">Expert 359</text>
+                <rect x="156" y="140" width="72" height="26" rx="6"/><text x="192" y="157.5">Expert 19</text>
+                <rect x="244" y="140" width="88" height="26" rx="6"/><text x="288" y="157.5">Expert 762</text>
+              </g>
+              <g class="mv-line">
+                <path d="M84 166V182" marker-end="url(#mv-arrow)"/><path d="M192 166V182" marker-end="url(#mv-arrow)"/><path d="M288 166V182" marker-end="url(#mv-arrow)"/>
+              </g>
+              <g class="mv-emb">
+                <use href="#mv-emb" x="76" y="186"/><use href="#mv-emb" x="184" y="186"/><use href="#mv-emb" x="280" y="186"/>
+              </g>
+              <text class="mv-stat is-good" x="180" y="274">3 tokens</text>
+            </svg>
+            <ul class="mv-points">
+              <li class="is-good">Whole words and phrases, so sequences are short</li>
+              <li class="is-good">Each embedding is composed by an expert from well-trained base embeddings</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mv-inference">
+          <span class="mv-inference-tag">At inference</span>
+          <p>The experts are dropped. Every MoVE embedding is precomputed once into a lookup table, so the model reads the shorter sequence at no extra cost: <strong>&gt;35% faster</strong> at batch size 256. <a href="#inference">How inference works&nbsp;&darr;</a></p>
+        </div>
+
         <h2 class="subtitle has-text-centered" style="margin-top: 1.5rem;">
           <strong>MoVE</strong> uses a Mixture-of-Experts layer to map a large routing vocabulary onto a smaller base vocabulary, enabling effective vocabulary scaling up to 500k tokens for encoder-only models with no additional inference cost.
         </h2>
@@ -228,9 +339,8 @@
           <div id="vocab-chart-container" style="width:100%;border:1px solid #e2e8f0;border-radius:12px;background:#fafbfc;padding:0.5rem;">
             <svg id="vocab-chart-svg"></svg>
           </div>
-          <div id="vocab-tooltip" class="graph-tooltip"></div>
           <p class="subtitle is-6" style="margin-top: 1rem; color: #64748b;">
-            Performance of encoder-only models as a function of vocabulary size and pretraining dataset size. Hover over bars for details. Best value per dataset size is highlighted.
+            Performance of encoder-only models as a function of vocabulary size and pretraining dataset size. The best vocabulary at each dataset size is highlighted.
           </p>
         </div>
       </div>
@@ -238,51 +348,145 @@
   </section>
 
   <!-- ==================== METHOD ==================== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
+  <section class="section hero is-light method-section">
+    <div class="container is-max-widescreen">
+      <div class="columns is-centered">
         <div class="column is-four-fifths">
-          <h2 class="title is-3">Proposed Method: MoVE Architecture</h2>
-          <div class="content has-text-justified">
-            <p>
-              MoVE modifies the embedding layer of encoder-only models. It defines a small <strong>base vocabulary</strong> $V_s$ (e.g., 30k tokens) and a much larger <strong>routing vocabulary</strong> $V_l$ (up to 500k), where each routing token can be decomposed into constituent base tokens. A Mixture-of-Experts (MoE) layer assigns groups of routing tokens to specialized experts via hash-balanced routing. Each expert transforms the constituent base embeddings and aggregates them into a single embedding for the routing token.
-            </p>
-            <p>
-              Crucially, once training is complete, all routing vocabulary embeddings can be <strong>precomputed offline</strong> and stored as a lookup table. At inference time, the MoE layer is removed entirely &mdash; adding <strong>zero additional latency</strong>. In fact, larger vocabularies produce shorter token sequences, leading to &gt;35% speedup in large-batch settings.
-            </p>
+          <h2 class="title is-3 has-text-centered">Proposed Method: MoVE</h2>
+          <p class="method-lead">
+            MoVE changes only the <strong>embedding layer</strong> of an encoder-only model. Instead of learning a separate vector for each of 500k tokens, it builds every large-vocabulary embedding from a small, well-trained base vocabulary.
+          </p>
+
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-11">
+          <h3 class="title is-4 has-text-centered" style="margin-top: 0.5rem;">How a MoVE embedding is built</h3>
+          <div class="method-figure" role="figure" aria-label="During training, the routing token Mercedes benz is split into the base tokens mer, ce, des and benz. Their embeddings are looked up in the base table. A hash-balanced router assigns Mercedes benz to Expert 359, one of K experts, which transforms each base embedding. The four outputs are aggregated into one MoVE embedding that is fed to the encoder.">
+            <div class="method-figure-scroll">
+              <svg viewBox="0 0 980 362" aria-hidden="true">
+                <g class="mv-chip big"><rect x="14" y="167" width="124" height="34" rx="7"/><text x="76" y="189">Mercedes benz</text></g>
+                <path class="mv-route" d="M76 165V41H510" marker-end="url(#mv-arrow-purple)"/>
+                <rect class="mv-router" x="514" y="22" width="154" height="40" rx="8"/>
+                <text class="mv-router-title" x="591" y="39">Router</text>
+                <text class="mv-note" x="591" y="54">hash-balanced</text>
+                <path class="mv-route" d="M591 64V76" marker-end="url(#mv-arrow-purple)"/>
+                <g class="mv-line"><path d="M140 184C160 184 156 112 176 112" marker-end="url(#mv-arrow)"/><path d="M140 184C160 184 156 160 176 160" marker-end="url(#mv-arrow)"/><path d="M140 184C160 184 156 208 176 208" marker-end="url(#mv-arrow)"/><path d="M140 184C160 184 156 256 176 256" marker-end="url(#mv-arrow)"/></g>
+                <g class="mv-chip big"><rect x="180" y="98" width="80" height="28" rx="7"/><text x="220" y="117">mer</text><rect x="180" y="146" width="80" height="28" rx="7"/><text x="220" y="165">ce</text><rect x="180" y="194" width="80" height="28" rx="7"/><text x="220" y="213">des</text><rect x="180" y="242" width="80" height="28" rx="7"/><text x="220" y="261">benz</text></g>
+                <g class="mv-line"><path d="M262 112H296" marker-end="url(#mv-arrow)"/><path d="M262 160H296" marker-end="url(#mv-arrow)"/><path d="M262 208H296" marker-end="url(#mv-arrow)"/><path d="M262 256H296" marker-end="url(#mv-arrow)"/></g>
+                <rect class="mv-table" x="300" y="66" width="150" height="238" rx="8"/>
+                <path class="mv-table-head" d="M300 92V74a8 8 0 0 1 8-8H442a8 8 0 0 1 8 8V92Z"/>
+                <text class="mv-table-title" x="375" y="84">Base table (<tspan font-style="italic">V</tspan><tspan font-style="italic" baseline-shift="sub" font-size="75%">s</tspan>)</text>
+                <rect class="mv-table-hit" x="301" y="92" width="148" height="40"/><rect class="mv-table-hit" x="301" y="136" width="148" height="48"/><rect class="mv-table-hit" x="301" y="184" width="148" height="48"/><rect class="mv-table-hit" x="301" y="232" width="148" height="44"/>
+                <path class="mv-table-rule" d="M300 136H450M300 184H450M300 232H450M300 280H450"/>
+                <text class="mv-table-label" x="312" y="117">mer</text><text class="mv-table-label" x="312" y="165">ce</text><text class="mv-table-label" x="312" y="213">des</text><text class="mv-table-label" x="312" y="261">benz</text>
+                <text class="mv-note" x="375" y="296">&#8942;</text>
+                <g class="mv-emb"><use href="#mv-emb-h" x="392" y="105"/><use href="#mv-emb-h" x="392" y="153"/><use href="#mv-emb-h" x="392" y="201"/><use href="#mv-emb-h" x="392" y="249"/></g>
+                <rect class="mv-expert-back" x="536" y="80" width="140" height="200" rx="8"/>
+                <rect class="mv-expert-back" x="528" y="88" width="140" height="200" rx="8"/>
+                <rect class="mv-expert-front" x="520" y="96" width="140" height="200" rx="8"/>
+                <text class="mv-expert-title" x="590" y="120">Expert 359</text>
+                <text class="mv-note" x="590" y="136">one of K experts</text>
+                <g class="mv-line"><path d="M452 112C486 112 484 160 516 160" marker-end="url(#mv-arrow)"/><path d="M452 160C486 160 484 192 516 192" marker-end="url(#mv-arrow)"/><path d="M452 208C486 208 484 224 516 224" marker-end="url(#mv-arrow)"/><path d="M452 256C486 256 484 256 516 256" marker-end="url(#mv-arrow)"/><path d="M662 160H698" marker-end="url(#mv-arrow)"/><path d="M662 192H698" marker-end="url(#mv-arrow)"/><path d="M662 224H698" marker-end="url(#mv-arrow)"/><path d="M662 256H698" marker-end="url(#mv-arrow)"/></g>
+                <text class="mv-note" x="590" y="164">transform</text><text class="mv-note" x="590" y="196">transform</text><text class="mv-note" x="590" y="228">transform</text><text class="mv-note" x="590" y="260">transform</text>
+                <g class="mv-emb is-expert"><use href="#mv-emb-h" x="702" y="153"/><use href="#mv-emb-h" x="702" y="185"/><use href="#mv-emb-h" x="702" y="217"/><use href="#mv-emb-h" x="702" y="249"/></g>
+                <g class="mv-line thin"><path d="M752 160L788 200M752 192L788 205M752 224L788 211M752 256L788 216"/></g>
+                <rect class="mv-agg" x="790" y="192" width="84" height="32" rx="7"/>
+                <text class="mv-agg-text" x="832" y="212.5">Aggregate</text>
+                <g class="mv-line"><path d="M876 208H898" marker-end="url(#mv-arrow)"/></g>
+                <g class="mv-emb"><use href="#mv-emb" x="904" y="183"/></g>
+                <g class="mv-caption"><text x="76" y="336">Routing token</text><text x="76" y="352">from <tspan font-style="italic">V</tspan><tspan font-style="italic" baseline-shift="sub" font-size="75%">l</tspan> (500k)</text><text x="220" y="336">Split into</text><text x="220" y="352">base tokens</text><text x="375" y="336">Look up well-trained</text><text x="375" y="352">base embeddings</text><text x="595" y="336">The chosen expert</text><text x="595" y="352">transforms each one</text><text x="790" y="336">Aggregate into</text><text x="790" y="352">one embedding</text><text x="912" y="336">MoVE embedding</text><text x="912" y="352">&#8594; encoder</text></g>
+              </svg>
+            </div>
+            <p class="figure-caption">During training, every routing token is built this way. Rare tokens like <em>Mercedes benz</em> reuse base embeddings that are already well-trained, instead of learning their own vector from a handful of examples.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ==================== INTERACTIVE EXPERT ROUTING VIZ ==================== -->
-  <section class="section">
-    <div class="container is-max-widescreen">
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3">Interactive Expert Routing Visualization</h2>
-          <p class="subtitle is-6" style="margin-bottom: 1rem;">Type a sentence to see how tokens from the routing vocabulary are decomposed into base vocabulary tokens and assigned to experts.</p>
-          <div class="routing-input-container" style="max-width: 700px; margin: 0 auto 1.5rem;">
-            <div class="field has-addons has-addons-centered">
-              <div class="control is-expanded">
-                <input class="input" type="text" id="routing-input" placeholder="e.g., Mercedes benz car showroom" value="Mercedes benz car showroom">
+      <!-- Inference figure -->
+      <div class="columns is-centered" id="inference">
+        <div class="column is-9">
+          <h3 class="title is-4 has-text-centered" style="margin-top: 1.5rem;">How inference works</h3>
+          <div class="mv-overview is-two" role="figure" aria-label="Inference with MoVE. Once after training, every token in the large vocabulary is passed through its expert and the result is stored as a row of a lookup table. At inference, text is tokenized with the large vocabulary, each token is a single table lookup, and the transformer encoder runs on the shorter sequence.">
+
+            <div class="mv-panel">
+              <div class="mv-head mv-head-step">
+                <span class="mv-step">1</span>
+                <div>
+                  <h3>Once, after training</h3>
+                  <p>Precompute every embedding offline</p>
+                </div>
               </div>
-              <div class="control">
-                <button class="button is-dark" id="routing-btn" onclick="runRoutingVisualization()">Visualize</button>
+              <svg viewBox="0 0 420 290" aria-hidden="true">
+                <g class="mv-chip"><rect x="10" y="59" width="110" height="26" rx="6"/><text x="65" y="76.5">Mercedes benz</text><rect x="10" y="115" width="110" height="26" rx="6"/><text x="65" y="132.5">car</text><rect x="10" y="171" width="110" height="26" rx="6"/><text x="65" y="188.5">show room</text></g>
+                <text class="mv-note" x="65" y="99">mer · ce · des · benz</text><text class="mv-note" x="65" y="155">car</text><text class="mv-note" x="65" y="211">show · room</text>
+                <g class="mv-expert"><rect x="150" y="59" width="84" height="26" rx="6"/><text x="192" y="76.5">Expert 359</text><rect x="150" y="115" width="84" height="26" rx="6"/><text x="192" y="132.5">Expert 19</text><rect x="150" y="171" width="84" height="26" rx="6"/><text x="192" y="188.5">Expert 762</text></g>
+                <g class="mv-line"><path d="M122 72H146" marker-end="url(#mv-arrow)"/><path d="M236 72H258" marker-end="url(#mv-arrow)"/><path d="M122 128H146" marker-end="url(#mv-arrow)"/><path d="M236 128H258" marker-end="url(#mv-arrow)"/><path d="M122 184H146" marker-end="url(#mv-arrow)"/><path d="M236 184H258" marker-end="url(#mv-arrow)"/></g>
+                <text class="mv-note" x="65" y="236">&#8942;</text>
+                <text class="mv-note" x="192" y="236">&#8942;</text>
+                <!-- lookup table -->
+                <rect class="mv-table" x="262" y="16" width="150" height="236" rx="8"/>
+                <path class="mv-table-head" d="M262 44V24a8 8 0 0 1 8-8H404a8 8 0 0 1 8 8V44Z"/>
+                <text class="mv-table-title" x="337" y="35">Lookup table</text>
+                <path class="mv-table-rule" d="M262 44H412M262 100H412M262 156H412M262 212H412"/>
+                <text class="mv-table-label" x="271" y="76">Mercedes benz</text><text class="mv-table-label" x="271" y="132">car</text><text class="mv-table-label" x="271" y="188">show room</text>
+                <g class="mv-emb"><use href="#mv-emb-h" x="358" y="65"/><use href="#mv-emb-h" x="358" y="121"/><use href="#mv-emb-h" x="358" y="177"/></g>
+                <text class="mv-note" x="337" y="236">&#8942;</text>
+                <text class="mv-note" x="337" y="276">one row per token in <tspan font-style="italic">V</tspan><tspan font-style="italic" baseline-shift="sub" font-size="75%">l</tspan> (500k)</text>
+              </svg>
+              <ul class="mv-points">
+                <li class="is-good">Each token in the large vocabulary goes through its expert exactly once</li>
+                <li class="is-good">The outputs are saved as an ordinary embedding table</li>
+              </ul>
+            </div>
+
+            <div class="mv-panel is-ours">
+              <div class="mv-head mv-head-step">
+                <span class="mv-step">2</span>
+                <div>
+                  <h3>At inference</h3>
+                  <p>The experts are dropped; only the table is kept</p>
+                </div>
               </div>
+              <svg viewBox="0 0 420 290" aria-hidden="true">
+                <rect class="mv-input" x="70" y="8" width="280" height="30" rx="8"/>
+                <text class="mv-input-text" x="210" y="28">&ldquo;Mercedes benz car show room&rdquo;</text>
+                <g class="mv-line"><path d="M210 40V72" marker-end="url(#mv-arrow)"/></g>
+                <text class="mv-note mv-left" x="220" y="60">tokenize with <tspan font-style="italic">V</tspan><tspan font-style="italic" baseline-shift="sub" font-size="75%">l</tspan></text>
+                <g class="mv-chip">
+                  <rect x="45" y="78" width="120" height="26" rx="6"/><text x="105" y="95.5">Mercedes benz</text>
+                  <rect x="182" y="78" width="56" height="26" rx="6"/><text x="210" y="95.5">car</text>
+                  <rect x="265" y="78" width="96" height="26" rx="6"/><text x="313" y="95.5">show room</text>
+                </g>
+                <g class="mv-line">
+                  <path d="M105 106V138" marker-end="url(#mv-arrow)"/><path d="M210 106V138" marker-end="url(#mv-arrow)"/><path d="M313 106V138" marker-end="url(#mv-arrow)"/>
+                </g>
+                <rect x="232" y="113" width="62" height="16" fill="#fff"/>
+                <text class="mv-note" x="263" y="125">table lookup</text>
+                <g class="mv-emb">
+                  <use href="#mv-emb" x="97" y="142"/><use href="#mv-emb" x="202" y="142"/><use href="#mv-emb" x="305" y="142"/>
+                </g>
+                <g class="mv-line thin"><path d="M105 194L170 214M210 194V214M313 194L250 214"/></g>
+                <rect class="mv-encoder" x="70" y="214" width="280" height="30" rx="8"/>
+                <text class="mv-encoder-text" x="210" y="234">Transformer encoder &times; n</text>
+                <g class="mv-line"><path d="M210 246V262" marker-end="url(#mv-arrow)"/></g>
+                <g class="mv-emb"><use href="#mv-emb-h" x="186" y="266"/></g>
+                <text class="mv-note mv-left" x="242" y="277">text embedding</text>
+              </svg>
+              <ul class="mv-points">
+                <li class="is-good">No experts run: each token costs a single table lookup</li>
+                <li class="is-good">3 tokens instead of 7, so the encoder does less work: <strong>&gt;35% faster</strong> at batch size 256</li>
+              </ul>
             </div>
           </div>
-          <div id="routing-viz-container" style="position:relative;width:100%;min-height:480px;border:1px solid #e2e8f0;border-radius:12px;background:#fafbfc;overflow:hidden;padding:1.5rem;">
-            <svg id="routing-viz-svg" style="width:100%;"></svg>
-          </div>
         </div>
       </div>
+
     </div>
   </section>
 
   <!-- ==================== KEY RESULTS ==================== -->
-  <section class="section hero is-light">
+  <section class="section">
     <div class="container is-max-widescreen">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
@@ -297,8 +501,10 @@
       <div class="columns is-centered" style="margin-top: 1rem;">
         <div class="column is-5 has-text-centered">
           <div class="figure-card">
-            <img src="static/images/3x_deeper.png" alt="MoVE vs 3x deeper model" loading="lazy">
-            <p class="figure-caption">MoVE with 500k vocabulary matches or exceeds a 3&times; deeper model with standard 30k vocabulary on MTEB.</p>
+            <div id="deeper-chart-container" style="width:100%;">
+              <svg id="deeper-chart-svg"></svg>
+            </div>
+            <p class="figure-caption">With MoVE at 500k, a 4-layer model (57.23) matches a 3&times; deeper 12-layer model with a standard 30k vocabulary (57.20), while naive vocabulary scaling gets worse.</p>
           </div>
         </div>
         <div class="column is-5 has-text-centered">
@@ -306,7 +512,6 @@
             <div id="latency-chart-container" style="width:100%;">
               <svg id="latency-chart-svg"></svg>
             </div>
-            <div id="latency-tooltip" class="graph-tooltip"></div>
             <p class="figure-caption">Inference latency (corpus encoding) on MS MARCO. MoVE delivers &gt;35% speedup at batch size 256 due to shorter sequences and offline embedding computation.</p>
           </div>
         </div>
@@ -315,19 +520,20 @@
   </section>
 
   <!-- ==================== BibTeX ==================== -->
-  <section class="section" id="BibTeX">
+  <section class="section section-alt" id="BibTeX">
     <div class="container is-max-desktop content">
       <div class="bibtex-header">
         <h2 class="title">BibTeX</h2>
         <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
+          <svg class="icon" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
           <span class="copy-text">Copy</span>
         </button>
       </div>
-      <pre id="bibtex-code"><code>@article{uppal2026move,
+      <pre id="bibtex-code"><code>@inproceedings{uppal2027move,
   title={MoVE: Mixture-of-Vocabulary-Experts for Improved Representation Learning},
   author={Karan Uppal and Nagarajan Natarajan and Manik Varma},
-  year={2026}
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }</code></pre>
     </div>
   </section>
@@ -339,8 +545,7 @@
           <div class="content">
             <p>
               Built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
-              adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>.
             </p>
           </div>
         </div>
